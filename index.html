@@ -2,40 +2,32 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#10263d"><meta name="description" content="Guia de Montagem - consulta de produtos e insumos Toyama e Nordtech">
+<meta name="theme-color" content="#111b24"><meta name="apple-mobile-web-app-title" content="Guia de Montagem"><meta name="description" content="Guia de Montagem - consulta de produtos e insumos Toyama e Nordtech">
 <title>Guia de Montagem</title>
-<style>
-:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#182b3d;background:#f3f6f8;font-synthesis:none}
-*{box-sizing:border-box}body{margin:0;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}
-.top{background:#10263d;color:#fff;padding:22px 18px 18px;box-shadow:0 3px 14px #10263d22}
-.top-inner{max-width:980px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border-radius:13px;background:#f28a24;color:#10263d;display:grid;place-items:center;font-weight:900;font-size:19px}
-.brand h1{font-size:18px;line-height:1.15;margin:0}.brand p{font-size:11px;letter-spacing:1.6px;color:#b7c6d4;margin:4px 0 0}
-.top-actions{display:flex;gap:8px}.top button{border:1px solid #ffffff40;color:#fff;background:#ffffff12;border-radius:10px;padding:9px 12px;font-size:13px}
-main{max-width:980px;margin:0 auto;padding:22px 16px 80px}.welcome{margin:4px 0 20px}.welcome h2{font-size:23px;margin:0 0 6px}.muted{color:#718092;font-size:14px}
-.tabs{display:flex;gap:9px;margin:18px 0 15px}.tab{flex:1;border:1px solid #d9e1e8;background:#fff;color:#33485b;border-radius:12px;padding:13px 10px;font-weight:750}.tab.active{background:#eaf2f8;border-color:#16446b;color:#16446b;box-shadow:inset 0 0 0 1px #16446b}
-.search{position:relative;margin:0 0 18px}.search input{width:100%;padding:15px 15px 15px 44px;border:1px solid #d8e0e7;border-radius:13px;background:#fff;outline:none}.search input:focus{border-color:#245c88;box-shadow:0 0 0 3px #245c881a}.search span{position:absolute;left:15px;top:12px;font-size:19px;color:#7c8c9b}
-.stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.pill{font-size:12px;background:#e8edf2;color:#536678;border-radius:30px;padding:6px 10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:12px}.product{background:#fff;border:1px solid #e0e6eb;border-radius:15px;padding:15px;text-align:left;box-shadow:0 2px 7px #152b3d08;min-width:0}.product:active{transform:scale(.99)}.product .code{font-weight:850;font-size:18px;color:#173b5a}.product .name{font-size:13px;line-height:1.45;color:#405366;margin:8px 0 12px}.product .foot{display:flex;justify-content:space-between;align-items:center;gap:8px}.tag{font-size:10px;font-weight:800;letter-spacing:.6px;border-radius:6px;padding:5px 7px;background:#edf2f6;color:#36536b}.tag.toyama{background:#fff2e4;color:#99510d}.tag.nordtech{background:#e8f0f8;color:#1d527d}
-.empty{background:#fff;border:1px dashed #cbd5de;border-radius:14px;padding:30px;text-align:center;color:#6d7d8d}
-.panel{background:#fff;border:1px solid #e0e6eb;border-radius:16px;padding:18px;margin-bottom:15px}.back{border:0;background:transparent;color:#245c88;padding:0;margin:0 0 16px;font-weight:750}.detail-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.detail-head h2{font-size:25px;margin:8px 0 5px}.detail-name{color:#607184;line-height:1.45;font-size:14px}.section-title{font-size:16px;margin:20px 0 10px}.component{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #edf0f3}.component:last-child{border:0}.component-code{font-weight:800;color:#173b5a;min-width:112px;font-size:14px;overflow-wrap:anywhere}.component-name{font-size:13px;line-height:1.45;color:#5c6d7c}.note{background:#fff6e9;border:1px solid #f6dfc3;color:#865019;border-radius:10px;padding:10px 12px;font-size:13px;margin-top:12px}
-.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:12px;font-weight:750;color:#536678}.field input,.field select,.field textarea{width:100%;border:1px solid #d7e0e7;border-radius:10px;padding:12px;background:#fff;color:#24394c;min-width:0}.field textarea{min-height:75px;resize:vertical}
-.btn{border:0;border-radius:10px;padding:12px 15px;background:#174b73;color:white;font-weight:750}.btn.orange{background:#f28a24;color:#152b3d}.btn.light{background:#eaf0f5;color:#2b4963}.btn.danger{background:#faeaea;color:#a12c2c}.btn.small{padding:8px 10px;font-size:12px}.btn:disabled{opacity:.55;cursor:not-allowed}
-.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.admin-tabs{display:flex;gap:8px;overflow:auto;margin-bottom:14px}.admin-tabs button{white-space:nowrap;border:1px solid #dce4ea;background:#fff;border-radius:9px;padding:9px 12px;color:#43586b}.admin-tabs button.active{background:#173b5a;color:#fff;border-color:#173b5a}
-.userline{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 0;border-bottom:1px solid #edf0f3;font-size:13px;overflow-wrap:anywhere}.userline:last-child{border:0}
-#login{max-width:420px;margin:55px auto;padding:24px;background:#fff;border:1px solid #e0e6eb;border-radius:18px;box-shadow:0 12px 40px #10263d10}
-#login .mark{margin-bottom:16px}#login h2{margin:0 0 8px;font-size:23px}#login p{color:#6a7b8b;font-size:14px;line-height:1.5}
-.alert{padding:11px 12px;border-radius:10px;margin:12px 0;font-size:13px;line-height:1.45}.alert.error{background:#fff0ef;color:#9b3028}.alert.success{background:#eaf7ef;color:#21683c}
-.hidden{display:none!important}.footer{margin-top:35px;text-align:center;color:#91a0ad;font-size:11px}
-.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:9px}
-@media(max-width:540px){main{padding:18px 13px 60px}.top{padding:17px 14px}.top-actions button{padding:8px 9px;font-size:12px}.brand h1{font-size:16px}.grid{grid-template-columns:1fr}.tabs{gap:6px}.tab{font-size:13px;padding:12px 6px}.component{display:block}.component-name{margin-top:4px}.detail-head h2{font-size:23px}}
-</style>
+<link rel="stylesheet" href="./guia.css">
+<link rel="icon" type="image/png" href="./icone-guia-192.png">
+<link rel="apple-touch-icon" href="./icone-guia-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
 </head>
 <body>
-<header class="top"><div class="top-inner"><div class="brand"><div class="mark">GM</div><div><h1>Guia de Montagem</h1><p>CONHECIMENTO • PRODUÇÃO • DESENVOLVIMENTO</p></div></div><div class="top-actions"><button id="adminBtn" class="hidden">Administração</button><button id="logoutBtn" class="hidden">Sair</button></div></div></header>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand"><img src="./icone-guia-192.png" alt="" width="38" height="38"><span>Guia de Montagem</span></div>
+    <div class="top-actions">
+      <button id="adminBtn" class="hidden">Administração</button>
+      <button id="logoutBtn" class="hidden">Sair</button>
+    </div>
+  </div>
+</header>
 <main>
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="hero-copy">
+    <h1 id="heroTitle">Guia de<br>Montagem</h1>
+    <p>Produtos e insumos Toyama e Nordtech</p>
+  </div>
+</section>
 <section id="login">
-<div class="mark">GM</div><h2>Acesso da equipe</h2><p>Entre com seu e-mail e senha autorizados pelo administrador.</p>
+<h2>Acesso da equipe</h2><p>Entre com seu e-mail e senha autorizados pelo administrador.</p>
 <form id="loginForm">
 <div class="field"><label for="email">E-mail</label><input id="email" name="username" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="seu@email.com"></div>
 <div class="field"><label for="password">Senha</label><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Sua senha"></div>
@@ -51,10 +43,16 @@ main{max-width:980px;margin:0 auto;padding:22px 16px 80px}.welcome{margin:4px 0 
 </section>
 <section id="app" class="hidden">
 <div id="homeView">
-<div class="welcome"><h2>Encontre o produto que você vai montar.</h2><div class="muted">Pesquise pelo código ou nome para consultar os insumos.</div></div>
-<div class="tabs"><button class="tab active" data-company="TODAS">Todas</button><button class="tab" data-company="TOYAMA">Toyama</button><button class="tab" data-company="NORDTECH">Nordtech</button></div>
-<div class="search"><span>⌕</span><input id="search" type="search" placeholder="Ex.: 401-040 ou motosserra"></div>
-<div class="stats" id="stats"></div><div id="productList" class="grid"></div>
+<section class="catalog-controls" aria-labelledby="catalogTitle">
+  <h2 id="catalogTitle">Catálogo de produtos</h2>
+  <div class="search"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="search" aria-label="Buscar produto" type="search" placeholder="Ex.: 401-040 ou motosserra"></div>
+  <div class="tabs" role="group" aria-label="Filtrar por marca">
+    <button class="tab active" type="button" data-company="TODAS" aria-pressed="true">Todas</button>
+    <button class="tab" type="button" data-company="TOYAMA" aria-pressed="false"><span></span>Toyama</button>
+    <button class="tab" type="button" data-company="NORDTECH" aria-pressed="false"><span></span>Nordtech</button>
+  </div>
+</section>
+<div class="stats" id="stats" role="status"></div><div id="productList" class="grid"></div>
 </div>
 <section id="detailView" class="hidden"></section>
 <section id="adminView" class="hidden">
@@ -133,8 +131,8 @@ async function loadProducts(){
 function renderProducts(){
  const q=$('search').value.trim().toLocaleLowerCase('pt-BR');
  const list=products.filter(p=>(company==='TODAS'||p.company===company)&&(!q||[p.product_code,p.product_name,p.category?.name].join(' ').toLocaleLowerCase('pt-BR').includes(q)));
- $('stats').innerHTML='<span class="pill">'+list.length+' produtos encontrados</span><span class="pill">'+products.filter(p=>p.company==='TOYAMA').length+' Toyama</span><span class="pill">'+products.filter(p=>p.company==='NORDTECH').length+' Nordtech</span>';
- $('productList').innerHTML=list.length?list.map(p=>'<button class="product" data-product="'+p.id+'"><div class="row" style="justify-content:space-between"><span class="code">'+escapeHtml(p.product_code)+'</span><span class="tag '+p.company.toLowerCase()+'">'+p.company+'</span></div><div class="name">'+escapeHtml(p.product_name)+'</div><div class="foot"><span class="muted">'+escapeHtml(p.category?.name||'Produto')+'</span><span class="muted">'+(p.components?.length||0)+' insumos →</span></div></button>').join(''):'<div class="empty">Nenhum produto encontrado. Tente outro código ou nome.</div>';
+ $('stats').textContent=list.length+(list.length===1?' produto encontrado':' produtos encontrados');
+ $('productList').innerHTML=list.length?list.map(p=>'<button class="product '+p.company.toLowerCase()+'" data-product="'+p.id+'"><div class="product-head"><span class="code">'+escapeHtml(p.product_code)+'</span><span class="tag '+p.company.toLowerCase()+'">'+p.company+'</span></div><div class="name">'+escapeHtml(p.product_name)+'</div><div class="foot"><span class="muted">'+escapeHtml(p.category?.name||'Produto')+'</span><span class="muted">'+(p.components?.length||0)+' insumos</span></div></button>').join(''):'<div class="empty">Nenhum produto encontrado. Tente outro código ou nome.</div>';
  document.querySelectorAll('[data-product]').forEach(b=>b.addEventListener('click',()=>openProduct(b.dataset.product)));
 }
 async function openProduct(id){
@@ -290,7 +288,17 @@ $('logoutBtn').onclick=async()=>{
  showLogin();
 };
 $('adminBtn').onclick=()=>showAdmin();$('backHome').onclick=showHome;$('search').addEventListener('input',renderProducts);
-document.querySelectorAll('[data-company]').forEach(b=>b.onclick=()=>{company=b.dataset.company;document.querySelectorAll('[data-company]').forEach(x=>x.classList.toggle('active',x===b));renderProducts()});
+const brandFilters=document.querySelectorAll('[data-company]');
+brandFilters.forEach(button=>{
+ button.onclick=()=>{
+  company=button.dataset.company;
+  brandFilters.forEach(filter=>{
+   filter.classList.toggle('active',filter===button);
+   filter.setAttribute('aria-pressed',String(filter===button));
+  });
+  renderProducts();
+ };
+});
 document.querySelectorAll('[data-admin]').forEach(b=>b.onclick=()=>showAdmin(b.dataset.admin));
 sb.auth.onAuthStateChange((_event,session)=>{if(!session){currentUser=null;role=null}});
 checkSession();
