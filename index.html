@@ -36,16 +36,18 @@ main{max-width:980px;margin:0 auto;padding:22px 16px 80px}.welcome{margin:4px 0 
 <main>
 <section id="login">
 <div class="mark">GM</div><h2>Acesso da equipe</h2><p>Entre com seu e-mail e senha autorizados pelo administrador.</p>
-<div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" placeholder="seu@email.com"></div>
-<div class="field"><label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" placeholder="Sua senha"></div>
-<button class="btn orange" id="loginBtn" style="width:100%">Entrar</button>
+<form id="loginForm">
+<div class="field"><label for="email">E-mail</label><input id="email" name="username" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="seu@email.com"></div>
+<div class="field"><label for="password">Senha</label><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Sua senha"></div>
+<button class="btn orange" id="loginBtn" type="submit" style="width:100%">Entrar</button>
+</form>
 <div id="bootstrapBox" class="hidden" style="margin-top:16px;border-top:1px solid #e4e9ed;padding-top:15px">
 <h3 style="margin:0 0 8px">Primeiro acesso do administrador</h3><p class="muted">Use o código de ativação para criar sua senha de administrador.</p>
-<div class="field"><label>Código de ativação</label><input id="bootstrapToken" type="password" autocomplete="off"></div>
+<div class="field"><label for="bootstrapToken">Código de ativação</label><input id="bootstrapToken" type="password" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="back" id="toggleCode" type="button" style="justify-self:start;margin:0">Mostrar código</button></div>
 <div class="field"><label>Crie sua senha</label><input id="bootstrapPassword" type="password" autocomplete="new-password"></div>
 <button class="btn orange" id="bootstrapBtn" style="width:100%">Ativar administrador</button>
 </div>
-<div id="loginMsg"></div><button class="back" id="showBootstrap" style="margin-top:12px">Primeiro acesso do administrador</button>
+<div id="loginMsg" role="status"></div><button class="back" id="showBootstrap" type="button" aria-expanded="false" aria-controls="bootstrapBox" style="margin-top:12px">Primeiro acesso do administrador</button>
 </section>
 <section id="app" class="hidden">
 <div id="homeView">
@@ -70,6 +72,24 @@ const SUPABASE_URL='https://qmwwtggxsteghvdalcor.supabase.co';
 const SUPABASE_KEY='sb_publishable_adkSbxAxPabHZXhrvuGokQ_xe8axyp';
 const sb=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
+const loginEmailKey='guia-montagem:email';
+const activationOpenKey='guia-montagem:primeiro-acesso';
+function readPreference(key){
+ try{return localStorage.getItem(key)||''}catch{return ''}
+}
+function savePreference(key,value){
+ try{if(value)localStorage.setItem(key,value);else localStorage.removeItem(key)}catch{}
+}
+function showActivation(open){
+ $('bootstrapBox').classList.toggle('hidden',!open);
+ $('showBootstrap').setAttribute('aria-expanded',String(open));
+ savePreference(activationOpenKey,open?'1':'');
+}
+function rememberEmail(){
+ const email=$('email').value.trim().toLowerCase();
+ savePreference(loginEmailKey,email);
+ return email;
+}
 let currentUser=null,role=null,products=[],company='TODAS',selected=null,adminTab='import',allowedEmails=[];
 function msg(el,text,type='error'){el.innerHTML='<div class="alert '+type+'">'+escapeHtml(text)+'</div>'}
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -79,8 +99,23 @@ async function checkSession(){
  if(!session){showLogin();return}
  currentUser=session.user;
  const {data,error}=await sb.rpc('current_access_role');
- if(error||!data){await sb.auth.signOut();showLogin();msg($('loginMsg'),'Este e-mail ainda não está autorizado. Peça ao administrador para liberar seu acesso.');return}
- role=data;showApp();await loadProducts();
+ if(error){
+  showLogin();
+  msg($('loginMsg'),'Não foi possível verificar seu acesso agora. Atualize a página para tentar novamente.');
+  return false;
+ }
+ if(!data){
+  await sb.auth.signOut();
+  showLogin();
+  msg($('loginMsg'),'Este e-mail ainda não está autorizado. Peça ao administrador para liberar seu acesso.');
+  return false;
+ }
+ role=data;
+ $('password').value='';
+ showActivation(false);
+ showApp();
+ await loadProducts();
+ return true;
 }
 function showLogin(){$('login').classList.remove('hidden');$('app').classList.add('hidden');$('logoutBtn').classList.add('hidden');$('adminBtn').classList.add('hidden')}
 function showApp(){$('login').classList.add('hidden');$('app').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');$('adminBtn').classList.toggle('hidden',!isAdmin());showHome()}
@@ -191,10 +226,61 @@ function componentForm(p){
 }
 async function deleteComponent(id){if(!confirm('Remover este insumo do produto?'))return;const {error}=await sb.from('product_components').delete().eq('id',id);if(error)alert(error.message);else{await loadProducts();await openProduct(selected.id)}}
 
-$('loginBtn').onclick=async()=>{const email=$('email').value.trim().toLowerCase(),password=$('password').value;if(!email||!password)return msg($('loginMsg'),'Informe seu e-mail e senha.');$('loginBtn').disabled=true;const {error}=await sb.auth.signInWithPassword({email,password});$('loginBtn').disabled=false;if(error)return msg($('loginMsg'),'Não foi possível entrar. Confira seu e-mail e senha ou peça ao administrador para liberar seu acesso.');await checkSession()};
-$('showBootstrap').onclick=()=>{$('bootstrapBox').classList.toggle('hidden')};
-$('bootstrapBtn').onclick=async()=>{const email=$('email').value.trim().toLowerCase(),token=$('bootstrapToken').value.trim(),password=$('bootstrapPassword').value;if(!email.includes('@'))return msg($('loginMsg'),'Informe o e-mail do administrador no campo acima.');if(!token||password.length<10)return msg($('loginMsg'),'Informe o código e crie uma senha com pelo menos 10 caracteres.');$('bootstrapBtn').disabled=true;try{const res=await fetch(SUPABASE_URL+'/functions/v1/guia-app',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'bootstrap_admin',token,email,password})});const data=await res.json();if(!res.ok)throw new Error(data.error||'Não foi possível ativar o administrador.');$('email').value=email;$('password').value=password;$('bootstrapBox').classList.add('hidden');msg($('loginMsg'),'Administrador ativado! Agora entre com o e-mail e a senha criada.','success')}catch(e){msg($('loginMsg'),e.message)}finally{$('bootstrapBtn').disabled=false}};
-$('logoutBtn').onclick=async()=>{await sb.auth.signOut();currentUser=null;role=null;showLogin()};
+$('email').value=readPreference(loginEmailKey);
+$('email').addEventListener('input',rememberEmail);
+showActivation(readPreference(activationOpenKey)==='1');
+
+async function signIn(email,password){
+ const {error}=await sb.auth.signInWithPassword({email,password});
+ if(error)throw Error('Não foi possível entrar. Confira seu e-mail e a senha do app.');
+ return checkSession();
+}
+$('loginForm').onsubmit=async event=>{
+ event.preventDefault();
+ const email=rememberEmail(),password=$('password').value;
+ if(!email||!password)return msg($('loginMsg'),'Informe seu e-mail e senha.');
+ $('loginBtn').disabled=true;
+ try{await signIn(email,password)}
+ catch(error){msg($('loginMsg'),error.message)}
+ finally{$('loginBtn').disabled=false}
+};
+$('showBootstrap').onclick=()=>showActivation($('bootstrapBox').classList.contains('hidden'));
+$('toggleCode').onclick=()=>{
+ const field=$('bootstrapToken');
+ const visible=field.type==='password';
+ field.type=visible?'text':'password';
+ $('toggleCode').textContent=visible?'Ocultar código':'Mostrar código';
+};
+$('bootstrapBtn').onclick=async()=>{
+ const email=rememberEmail(),token=$('bootstrapToken').value.trim(),password=$('bootstrapPassword').value;
+ if(!email.includes('@'))return msg($('loginMsg'),'Informe o e-mail do administrador no campo acima.');
+ if(!token||password.length<10)return msg($('loginMsg'),'Informe o código e crie uma senha com pelo menos 10 caracteres.');
+ $('bootstrapBtn').disabled=true;
+ try{
+  const res=await fetch(SUPABASE_URL+'/functions/v1/guia-app',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({action:'bootstrap_admin',token,email,password})
+  });
+  const data=await res.json();
+  if(!res.ok)throw Error(data.error||'Não foi possível ativar o administrador.');
+  $('bootstrapToken').value='';
+  $('bootstrapPassword').value='';
+  showActivation(false);
+  $('password').value=password;
+  try{await signIn(email,password)}
+  catch{msg($('loginMsg'),'Administrador ativado. Toque em Entrar com a senha que você criou.','success')}
+ }catch(error){msg($('loginMsg'),error.message)}
+ finally{$('bootstrapBtn').disabled=false}
+};
+$('logoutBtn').onclick=async()=>{
+ await sb.auth.signOut();
+ currentUser=null;
+ role=null;
+ $('password').value='';
+ $('loginMsg').textContent='';
+ showLogin();
+};
 $('adminBtn').onclick=()=>showAdmin();$('backHome').onclick=showHome;$('search').addEventListener('input',renderProducts);
 document.querySelectorAll('[data-company]').forEach(b=>b.onclick=()=>{company=b.dataset.company;document.querySelectorAll('[data-company]').forEach(x=>x.classList.toggle('active',x===b));renderProducts()});
 document.querySelectorAll('[data-admin]').forEach(b=>b.onclick=()=>showAdmin(b.dataset.admin));
