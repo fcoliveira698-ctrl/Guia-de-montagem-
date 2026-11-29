@@ -70,6 +70,10 @@ main{max-width:980px;margin:0 auto;padding:22px 16px 80px}.welcome{margin:4px 0 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.57.4';
 const SUPABASE_URL='https://qmwwtggxsteghvdalcor.supabase.co';
 const SUPABASE_KEY='sb_publishable_adkSbxAxPabHZXhrvuGokQ_xe8axyp';
+const startupHash=new URLSearchParams(location.hash.slice(1));
+const activationLinkCode=startupHash.get('ativacao');
+const activationLinkEmail=activationLinkCode?startupHash.get('email'):'';
+if(activationLinkCode)history.replaceState(history.state,'',location.pathname+location.search);
 const sb=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 const loginEmailKey='guia-montagem:email';
@@ -226,9 +230,13 @@ function componentForm(p){
 }
 async function deleteComponent(id){if(!confirm('Remover este insumo do produto?'))return;const {error}=await sb.from('product_components').delete().eq('id',id);if(error)alert(error.message);else{await loadProducts();await openProduct(selected.id)}}
 
-$('email').value=readPreference(loginEmailKey);
+$('email').value=activationLinkEmail||readPreference(loginEmailKey);
 $('email').addEventListener('input',rememberEmail);
-showActivation(readPreference(activationOpenKey)==='1');
+showActivation(Boolean(activationLinkCode)||readPreference(activationOpenKey)==='1');
+if(activationLinkCode){
+ $('bootstrapToken').value=activationLinkCode;
+ if(activationLinkEmail)rememberEmail();
+}
 
 async function signIn(email,password){
  const {error}=await sb.auth.signInWithPassword({email,password});
